@@ -1,5 +1,6 @@
 import { domainForUrl } from "./domain.ts";
 import { getDomainStats, getStats } from "./cleaner.ts";
+import { listStatusFor, type ListType } from "./lists.ts";
 import { getPauseState } from "../shared/pause.ts";
 import { getSettings } from "../shared/settings.ts";
 
@@ -12,8 +13,35 @@ function format(count: number): string {
   return String(count);
 }
 
+/** Toolbar icon files per list. Unlisted sites keep the manifest default. */
+export function iconPathFor(status: ListType | null): Record<string, string> {
+  const prefix = status === null ? "icons/icon" : `icons/icon-${status === "white" ? "white" : "grey"}-`;
+  return Object.fromEntries(
+    [16, 32, 48, 128].map((size) => [String(size), `${prefix}${size}.png`]),
+  );
+}
+
+/**
+ * Colours the toolbar icon by how the active tab's site is listed:
+ * whitelist = green, greylist = yellow, unlisted = the default cookie.
+ */
+async function updateIcon(): Promise<void> {
+  const [tab] = await chrome.tabs.query({
+    active: true,
+    lastFocusedWindow: true,
+  });
+  const domain = domainForUrl(tab?.url);
+  const status = domain === null ? null : await listStatusFor(domain);
+  try {
+    await chrome.action.setIcon({ path: iconPathFor(status) });
+  } catch {
+    // an icon problem must never break the badge or sweeping
+  }
+}
+
 /** Recomputes the toolbar badge from settings, pause state, and stats. */
 export async function updateBadge(): Promise<void> {
+  await updateIcon();
   const pause = await getPauseState();
   if (pause.paused) {
     await chrome.action.setBadgeBackgroundColor({ color: PAUSED_GREY });
