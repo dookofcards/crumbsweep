@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Stay logged in to your sites while CrumbSweep clears cookies</title>
+    <meta
+      name="description"
+      content="How to keep your logins with CrumbSweep: whitelist trusted sites, use the greylist, tune the grace period, and avoid being signed out by accident."
+    />
+    <link rel="icon" href="../icon128.png" />
+    <style>
+      :root { color-scheme: light dark; --accent: #b45309; }
+      body { margin: 0; font-family: system-ui, sans-serif; font-size: 16px; line-height: 1.6; }
+      main { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; }
+      a { color: var(--accent); }
+      footer { margin-top: 48px; font-size: 14px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p><a href="../index.html">← CrumbSweep</a></p>
+      <h1>Stay logged in to your sites while CrumbSweep clears cookies</h1>
+      <p>
+        CrumbSweep deletes a site's cookies after you close its last tab. That
+        is the point, but cookies are also what keep you signed in. Here is how
+        to keep the logins you want and still clear the rest.
+      </p>
+
+      <h2>1. Whitelist the sites you trust</h2>
+      <p>
+        A whitelisted site is never cleaned. Open the site, click the
+        CrumbSweep icon, and use the protect-this-site button in the popup.
+        Matching is whole-site, so protecting <code>mail.google.com</code>
+        protects <code>google.com</code> and its other subdomains too.
+      </p>
+
+      <h2>2. Use the greylist for "just for now" logins</h2>
+      <p>
+        Greylisted sites keep their cookies until the browser restarts, then
+        are cleaned. This suits sites you use all day but don't want to stay
+        signed in to forever.
+      </p>
+
+      <h2>3. Raise the grace period</h2>
+      <p>
+        After you close a site's last tab, CrumbSweep waits before sweeping —
+        15 seconds by default. If you reopen the site in that time, nothing is
+        deleted. In the options page you can set it anywhere from 0 seconds to
+        5 minutes.
+      </p>
+
+      <h2>4. Pin tabs you never want cleaned</h2>
+      <p>Pinned tabs are never cleaned while they stay pinned.</p>
+
+      <h2>5. Pause when you need to</h2>
+      <p>
+        The popup can pause auto-cleaning for 15 minutes, 1 hour, or until you
+        resume — handy while you finish a multi-step sign-in.
+      </p>
+
+      <h2>Signed out unexpectedly?</h2>
+      <p>
+        Check that the site is on the whitelist and that you are not using a
+        different domain for login than for the site itself (for example a
+        separate sign-in domain). Whitelist both. If it still happens, please
+        <a href="https://github.com/dookofcards/crumbsweep/issues">open an issue</a>.
+      </p>
+
+      <footer>
+        <a href="../privacy-policy.html">Privacy policy</a> ·
+        <a href="https://github.com/dookofcards/crumbsweep">GitHub</a>
+      </footer>
+    </main>
+  </body>
+</html>
