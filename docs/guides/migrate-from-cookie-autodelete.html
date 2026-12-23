@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Move your Cookie AutoDelete lists to CrumbSweep</title>
+    <meta
+      name="description"
+      content="Step-by-step: export your Cookie AutoDelete whitelist and greylist and import them into CrumbSweep, a Manifest V3 cookie cleaner for Chrome."
+    />
+    <link rel="canonical" href="https://dookofcards.github.io/crumbsweep/guides/migrate-from-cookie-autodelete.html" />
+    <link rel="icon" href="../icon128.png" />
+    <style>
+      :root { color-scheme: light dark; --accent: #d97706; }
+      body { margin: 0; font-family: system-ui, sans-serif; line-height: 1.6; }
+      main { max-width: 700px; margin: 0 auto; padding: 32px 20px 56px; }
+      a { color: var(--accent); }
+      h1 { letter-spacing: -0.5px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p><a href="../index.html">← CrumbSweep</a></p>
+      <h1>Move your Cookie AutoDelete lists to CrumbSweep</h1>
+      <p>
+        If you used Cookie AutoDelete, you probably have a whitelist you don't
+        want to rebuild by hand. CrumbSweep can import it. This takes about a
+        minute and happens entirely on your device.
+      </p>
+
+      <h2>1. Export from Cookie AutoDelete</h2>
+      <p>
+        If Cookie AutoDelete is still installed, open its settings, go to the
+        Settings tab and use its export option to save your settings as a JSON
+        file. If you have an older export file, use that.
+      </p>
+
+      <h2>2. Install CrumbSweep</h2>
+      <p>
+        Get it from the
+        <a href="https://chromewebstore.google.com/detail/crumbsweep/kohfndmjmmfbmkiagfndfoglpimiaman">Chrome Web Store</a>.
+      </p>
+
+      <h2>3. Import the file</h2>
+      <ol>
+        <li>Open CrumbSweep's options page.</li>
+        <li>In the lists section, click <strong>Import…</strong> and choose your file.</li>
+        <li>
+          CrumbSweep reports how many domains it found. Cookie AutoDelete
+          files keep their whitelist and greylist. A plain list of domains
+          (one per line) asks whether to add them to the whitelist or the
+          greylist.
+        </li>
+        <li>Check the lists on the options page.</li>
+      </ol>
+
+      <h2>What's different</h2>
+      <ul>
+        <li>
+          <strong>Whitelist</strong> sites are never cleaned. <strong>Greylist</strong>
+          sites are kept only until the browser restarts.
+        </li>
+        <li>
+          Sites match as a whole: <code>mail.google.com</code> is treated as
+          <code>google.com</code>.
+        </li>
+        <li>
+          Cookies are cleaned after a grace period (15 seconds by default;
+          0 seconds to 5 minutes), so reopening a tab in time keeps your session.
+        </li>
+        <li>
+          The free version makes no network requests, so your lists never
+          leave your device.
+        </li>
+      </ul>
+
+      <h2>Troubleshooting</h2>
+      <p>
+        If a site keeps logging you out, add it to the whitelist from the
+        popup using the protect-this-site button. If an import finds zero
+        domains, make sure the file is a Cookie AutoDelete or CrumbSweep JSON
+        export, or a plain text list with one domain per line.
+      </p>
+      <p>
+        <a href="../privacy-policy.html">Privacy policy</a> ·
+        <a href="https://github.com/dookofcards/crumbsweep/issues">Support</a>
+      </p>
+    </main>
+  </body>
+</html>
