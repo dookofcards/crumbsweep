@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.7.0 — 2026-12-30
 
 - The toolbar icon now shows how the current site is listed: a green cookie
   for whitelisted sites, a yellow one for greylisted sites, and the usual

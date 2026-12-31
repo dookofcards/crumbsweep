@@ -26,13 +26,13 @@ export function iconPathFor(status: ListType | null): Record<string, string> {
  * whitelist = green, greylist = yellow, unlisted = the default cookie.
  */
 async function updateIcon(): Promise<void> {
-  const [tab] = await chrome.tabs.query({
-    active: true,
-    lastFocusedWindow: true,
-  });
-  const domain = domainForUrl(tab?.url);
-  const status = domain === null ? null : await listStatusFor(domain);
   try {
+    const [tab] = await chrome.tabs.query({
+      active: true,
+      lastFocusedWindow: true,
+    });
+    const domain = domainForUrl(tab?.url);
+    const status = domain === null ? null : await listStatusFor(domain);
     await chrome.action.setIcon({ path: iconPathFor(status) });
   } catch {
     // an icon problem must never break the badge or sweeping
