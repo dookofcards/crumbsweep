@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- The toolbar icon now shows how the current site is listed: a green cookie
+  for whitelisted sites, a yellow one for greylisted sites, and the usual
+  orange cookie when the site is on neither list.
+
 ## 0.6.0 — 2026-11-25
 
 - A small, one-time note in the popup now invites you to leave a review —
