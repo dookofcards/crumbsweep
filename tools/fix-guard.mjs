@@ -14,10 +14,16 @@
 // name <= 75 chars, description <= 132, at most one such change per 30 days
 // (release/listing-history.json), no trademark symbols, no keyword stuffing.
 // The single-purpose statement stays human-only.
+//
+// --allow-site-only (weekly improvement runs): a change that touches only
+// docs/ (the GitHub Pages site; the privacy policy stays sensitive) needs no
+// version bump or CHANGELOG entry. The workflow pushes it to main, which
+// publishes the site, and releases nothing.
 import { execFileSync } from "node:child_process";
 
 const [base, fix] = process.argv.slice(2);
 const allowListing = process.argv.includes("--allow-listing");
+const allowSiteOnly = process.argv.includes("--allow-site-only");
 const git = (...args) => execFileSync("git", args, { encoding: "utf8" });
 const show = (ref, path) => {
   try {
@@ -27,6 +33,7 @@ const show = (ref, path) => {
 
 const reasons = [];
 const changed = git("diff", "--name-only", `${base}...${fix}`).split("\n").filter(Boolean);
+const siteOnly = allowSiteOnly && changed.length > 0 && changed.every((f) => f.startsWith("docs/"));
 
 // Files that carry policy, privacy or pipeline meaning: any change needs a human.
 const SENSITIVE = [
@@ -117,12 +124,14 @@ const newer = (a, b) => {
   for (let i = 0; i < 3; i++) if ((pa[i] ?? 0) !== (pb[i] ?? 0)) return (pa[i] ?? 0) > (pb[i] ?? 0);
   return false;
 };
-if (!newer(v1, v0)) reasons.push(`version ${v1} is not newer than ${v0}`);
-if (!new RegExp(`^## ${v1.replaceAll(".", "\\.")} `, "m").test(show(fix, "CHANGELOG.md") ?? "")) {
-  reasons.push(`CHANGELOG.md has no "## ${v1} " entry`);
+if (!siteOnly) {
+  if (!newer(v1, v0)) reasons.push(`version ${v1} is not newer than ${v0}`);
+  if (!new RegExp(`^## ${v1.replaceAll(".", "\\.")} `, "m").test(show(fix, "CHANGELOG.md") ?? "")) {
+    reasons.push(`CHANGELOG.md has no "## ${v1} " entry`);
+  }
 }
 if (git("merge-base", base, fix).trim() !== git("rev-parse", base).trim()) {
   reasons.push(`${fix} is not a fast-forward of ${base}`);
 }
 
-console.log(JSON.stringify({ ok: reasons.length === 0, version: v1, changed, reasons, listing }));
+console.log(JSON.stringify({ ok: reasons.length === 0, version: v1, siteOnly, changed, reasons, listing }));
